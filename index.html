@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grade 6 ELA PM2 Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2FA; --surface:#FFFFFF; --ink:#1B1F2E; --muted:#56607E; --line:#D3DAEA;
+  --navy:#1F2A5C; --gold:#E8B23A; --gold-soft:#FBEFCF; --teal:#13877A;
+  --ok:#1F7F49; --ok-soft:#E2F4E9; --miss:#C8432F; --miss-soft:#FBE7E3; --sel:#DCE5FF;
+  --sans:"Lexend",system-ui,-apple-system,"Segoe UI",Verdana,sans-serif;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#121831; --surface:#1C2346; --ink:#EEF1FB; --muted:#A8B1D2; --line:#33406E;
+    --navy:#B9C7FF; --gold:#F2C14E; --gold-soft:#3B3420; --teal:#4CC4B3;
+    --ok:#5BD08D; --ok-soft:#173A2A; --miss:#FF8A78; --miss-soft:#45231F; --sel:#2C3A75;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:2px solid var(--line);padding:10px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--surface)}
+.logo{height:54px;width:auto;display:block}
+.brand h1{margin:0;font-size:1.15rem;font-weight:700;color:var(--navy);line-height:1.2}
+.brand p{margin:0;font-size:.85rem;color:var(--muted)}
+.locks{display:flex;gap:6px;margin-left:auto;align-items:center}
+.lock{width:34px;height:40px;display:block}
+.lock .body{fill:var(--surface);stroke:var(--navy);stroke-width:3}
+.lock .shackle{fill:none;stroke:var(--navy);stroke-width:3.5;stroke-linecap:round;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.lock .hole{fill:var(--navy)}
+.lock.open .body{fill:var(--gold);stroke:var(--gold)}
+.lock.open .shackle{stroke:var(--gold);transform:translateY(-6px) rotate(-18deg);transform-origin:30px 18px}
+.lock.open .hole{fill:var(--surface)}
+.keys{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--navy);background:var(--gold-soft);border-radius:999px;padding:4px 12px 4px 8px}
+.keys svg{width:22px;height:22px}
+.tabs{display:none;gap:8px;padding:10px 18px 0}
+.tabs button{flex:1;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:10px;font-weight:600}
+.tabs button[aria-pressed="true"]{border-color:var(--navy);background:var(--sel)}
+.wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;padding:18px;max-width:1400px;margin:0 auto}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:22px 26px}
+.passage{max-height:calc(100vh - 120px);overflow:auto;position:sticky;top:96px}
+.passage h2{font-size:1.35rem;margin:0 0 2px;color:var(--navy)}
+.genre{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.ptext{font-family:var(--serif);font-size:1.06rem;line-height:1.75;max-width:68ch}
+.ptext h3{font-family:var(--sans);font-size:1.02rem;margin:22px 0 4px;color:var(--navy)}
+.ptext p{margin:0 0 14px}
+.ptext.numbered{counter-reset:para}
+.ptext.numbered p.n{counter-increment:para;position:relative;padding-left:34px}
+.ptext.numbered p.n::before{content:counter(para);position:absolute;left:0;top:2px;font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--muted);border:1.5px solid var(--line);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;line-height:1}
+.poem p{margin:0 0 18px;padding-left:6px}
+.pair{border-top:2px dashed var(--line);margin-top:22px;padding-top:6px}
+.listen{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--teal);color:var(--teal);background:transparent;border-radius:999px;padding:6px 14px;font-weight:600;font-size:.92rem}
+.listen svg{width:18px;height:18px}
+.listen.speaking{background:var(--teal);color:var(--surface)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.qnum{font-weight:700;font-size:1.05rem;color:var(--navy)}
+.std{font-size:.78rem;color:var(--muted);border:1.5px solid var(--line);border-radius:8px;padding:2px 8px}
+.prompt{font-size:1.08rem;font-weight:500;margin:10px 0 12px}
+.part{font-weight:700;color:var(--teal);margin:18px 0 0}
+.howto{font-size:.9rem;color:var(--muted);margin:-4px 0 10px}
+.choices{display:grid;gap:10px}
+.choice{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:12px 14px;min-height:52px;transition:border-color .15s,background .15s}
+.choice .let{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center;font-weight:700;font-size:.9rem;color:var(--navy)}
+.choice.ms .let{border-radius:8px}
+.choice[aria-pressed="true"]{border-color:var(--navy);background:var(--sel)}
+.choice[aria-pressed="true"] .let{background:var(--navy);color:var(--surface)}
+.choice:disabled{cursor:default}
+.choice.right{border-color:var(--ok);background:var(--ok-soft)}
+.choice.right .let{background:var(--ok);border-color:var(--ok);color:#fff}
+.choice.wrong{border-color:var(--miss);background:var(--miss-soft)}
+.choice.tried{border-color:var(--muted);border-style:dashed}
+.choice.tried .let{background:var(--muted);border-color:var(--muted);color:var(--surface)}
+.choice.wrong .let{background:var(--miss);border-color:var(--miss);color:#fff}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.btn{border:none;border-radius:14px;padding:12px 22px;font-weight:700;background:var(--navy);color:var(--surface)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.gold{background:var(--gold);color:#1B1F2E}
+.btn.ghost{background:transparent;color:var(--navy);border:2px solid var(--line)}
+.feedback{margin-top:16px;border-radius:14px;padding:14px 16px;border:2px solid}
+.feedback.ok{border-color:var(--ok);background:var(--ok-soft)}
+.feedback.miss{border-color:var(--miss);background:var(--miss-soft)}
+.feedback strong{display:block;margin-bottom:4px}
+.map{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;padding-top:16px;border-top:2px solid var(--line)}
+.map p{width:100%;margin:0 0 4px;font-size:.88rem;color:var(--muted)}
+.dot{width:36px;height:36px;border-radius:10px;border:2px solid var(--line);background:var(--surface);font-weight:600;font-size:.85rem}
+.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.miss{background:var(--miss);border-color:var(--miss);color:#fff}
+.dot.cur{outline:3px solid var(--gold);outline-offset:1px}
+.keypop{position:fixed;z-index:50;font-weight:700;color:var(--navy);background:var(--gold);border-radius:999px;padding:6px 14px;pointer-events:none;animation:pop 1.1s ease-out forwards}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-50px) scale(1)}}
+.center{max-width:720px;margin:28px auto;padding:0 18px}
+.start h2,.results h2{color:var(--navy);font-size:1.6rem;margin:0 0 6px}
+.start ul{padding-left:0;list-style:none;margin:16px 0}
+.start li{padding:6px 0 6px 34px;position:relative}
+.start li span{position:absolute;left:0;top:4px;font-size:1.2rem}
+.start label{font-weight:600;display:block;margin:18px 0 6px}
+.start input{width:100%;font:inherit;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.bigscore{font-size:3.2rem;font-weight:700;color:var(--navy);line-height:1;margin:14px 0 4px}
+.cat{margin:16px 0}
+.cat .row{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem}
+.bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:7px}
+.missed{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.missed button{border:2px solid var(--miss);background:var(--miss-soft);border-radius:10px;padding:6px 12px;font-weight:600;font-size:.9rem}
+.hintbox{margin-top:14px;border:2px solid var(--gold);background:var(--gold-soft);border-radius:14px;padding:12px 16px}
+.hintbox strong{display:block;margin-bottom:4px;color:var(--navy)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media (max-width:900px){
+  .tabs{display:flex}
+  .wrap{grid-template-columns:1fr;padding:12px 12px 24px}
+  .passage{position:static;max-height:none}
+  body[data-pane="answer"] .passage{display:none}
+  body[data-pane="read"] .qpanel{display:none}
+  .panel{padding:18px}
+  .locks{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-pane="read">
+<header class="top">
+  <img class="logo" src="logo.png" alt="The Literacy Locksmith" onerror="this.remove()">
+  <div class="brand"><h1>Grade 6 ELA PM2 Review</h1><p id="who">Florida FAST practice test</p></div>
+  <div class="locks" id="locks" aria-label="Passages unlocked"></div>
+  <div class="keys" title="Keys earned"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11.5 12H22M18 12v4M21 12v3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="keycount">0</span></div>
+</header>
+<div class="tabs" id="tabs"><button data-pane="read">📖 Read the passage</button><button data-pane="answer">✏️ Answer questions</button></div>
+<main id="app"><noscript><section class="center"><div class="panel"><h2>This review needs to open in a web browser</h2><p>Open the link in Chrome to see the passages and questions.</p></div></section></noscript></main>
+<canvas id="confetti"></canvas>
+<script>
+const PASSAGES = [
+/* ================= DAY 1 ================= */
+{
+ title:"The Lantern in the Window", genre:"Literary text: short story told by two narrators", numbered:true,
+ html:`<h3>Mia</h3>
+<p class="n">The wind off the bay smelled like salt and rain as I carried the paper lantern down to the dock. Every October, the families of Cedar Point hang lanterns on their boats for the Harbor Glow, and every October since I was five, Grandpa Teo had lit ours.</p>
+<p class="n">This year, his boat was sold, and his hands shook too much to hold a match.</p>
+<p class="n">I set the lantern on the dock post and stared at it. It looked lopsided. The tissue paper puckered where I had glued it twice, and one bamboo rib bent inward like a broken finger.</p>
+<p class="n">I remembered the first lantern I ever helped with. I was six, sitting on an upturned bucket in Grandpa’s garage while rain drummed on the tin roof. He slid a stick of bamboo across the workbench toward me.</p>
+<p class="n">“Bend it slowly,” he said. “Bamboo will listen if you are patient. If you rush, it snaps.”</p>
+<p class="n">I rushed. It snapped. I waited for him to frown, but he only laughed, a deep rumble like a boat engine starting. “Good,” he said. “Now you know what too fast feels like.” He handed me another stick.</p>
+<p class="n">Back on the dock, the other lanterns began to glow, one after another, a string of small moons along the water. Mine sat dark.</p>
+<p class="n">“It’s crooked, Mia,” said a voice behind me. Grandpa had walked down from the house, leaning on his cane.</p>
+<p class="n">“I know,” I said, my face hot. “I rushed the last rib.”</p>
+<p class="n">He studied it for a long moment. Then he pulled a box of matches from his pocket and held it out to me. He wasn’t going to light it himself. He was giving the matches to me.</p>
+<p class="n">“A crooked lantern still carries light,” he said.</p>
+<p class="n">My fingers were cold, and the first match sputtered out. The second one caught. I touched it to the wick, and the lantern bloomed gold, its bent rib throwing a strange, lovely shadow across the water.</p>
+<h3>Grandpa Teo</h3>
+<p class="n">I watched her from the porch steps before I came down. I could see the crooked rib from fifty feet away. Sixty years ago, my own father watched me rush a rib, and he said nothing, because some lessons are better found than given.</p>
+<p class="n">My hands do not listen to me anymore. I could not have lit that lantern tonight if I had tried. But I did not walk down to the dock to light it. I walked down to hand it over.</p>
+<p class="n">When the gold light spread across the water, Mia looked up at me as if she had done something wrong. She does not know yet that crooked lanterns are the only kind I ever made. I put my hand on her shoulder. Neither of us said anything. We didn’t need to.</p>`,
+ questions:[
+  {std:"ELA.6.R.1.1", type:"mc", q:"Why does the author include paragraphs 4–6, when Mia remembers making her first lantern with Grandpa?",
+   c:["To explain why Grandpa Teo had to sell his boat","To show an earlier interaction where Grandpa taught Mia that mistakes are part of learning, which helps explain the ending","To describe how the Harbor Glow festival first began","To show that Mia has always disliked making lanterns"], a:1,
+   e:"This flashback shows Grandpa teaching patience and laughing at a mistake. That earlier interaction helps explain why he accepts the crooked lantern at the end."},
+  {std:"ELA.6.R.1.1", type:"mc", q:"How does the interaction between Mia and Grandpa on the dock move the plot to its resolution?",
+   c:["Grandpa fixes the crooked rib, so the lantern can finally be lit","Grandpa hands Mia the matches, so she lights the lantern and takes over the family tradition","Mia and Grandpa argue, so Mia leaves the festival early","Mia asks Grandpa to light the lantern one last time"], a:1,
+   e:"When Grandpa gives Mia the matches, she becomes the one who lights the lantern. The tradition passes to her, which resolves the story."},
+  {std:"ELA.6.R.1.2", type:"ab",
+   q:"Part A: Which statement best describes a theme that develops throughout the story?",
+   c:["Traditions can continue when they are passed on, even if things are not perfect","It is important to win every contest you enter","Older people should not have to do hard work","Building lanterns is too difficult for children"], a:0,
+   b:{q:"Part B: Which sentence from the story best supports the answer to Part A?",
+      c:["“The wind off the bay smelled like salt and rain as I carried the paper lantern down to the dock.”","“Mine sat dark.”","“A crooked lantern still carries light,” he said.","“My fingers were cold, and the first match sputtered out.”"], a:2},
+   e:"Grandpa’s words show that an imperfect lantern still does its job, and the tradition goes on with Mia."},
+  {std:"ELA.6.R.1.3", type:"ab",
+   q:"Part A: How does the shift to Grandpa Teo’s point of view in paragraphs 13–15 influence the story?",
+   c:["It shows that Grandpa is disappointed in Mia’s lantern","It reveals that Grandpa planned to pass the tradition to Mia and does not mind the crooked lantern, which Mia does not know","It explains how to build a paper lantern step by step","It shows that Grandpa wishes he had kept his boat"], a:1,
+   b:{q:"Part B: Which sentence from Grandpa’s section best supports the answer to Part A?",
+      c:["“I watched her from the porch steps before I came down.”","“I walked down to hand it over.”","“My hands do not listen to me anymore.”","“Neither of us said anything.”"], a:1},
+   e:"Mia thinks she did something wrong. Grandpa’s section lets the reader know what Mia doesn’t: he came on purpose to hand the tradition over."},
+  {std:"ELA.6.R.3.1", type:"mc", q:"In paragraph 7, the lanterns are described as “a string of small moons along the water.” How does this metaphor contribute to the tone of the scene?",
+   c:["It creates a peaceful, glowing tone that contrasts with Mia’s dark lantern","It creates a scary tone by suggesting a storm is coming","It creates a silly tone by comparing lanterns to cheese","It creates an angry tone that shows Mia is upset with the other families"], a:0,
+   e:"Small moons glowing in a row feel calm and beautiful. That makes Mia’s dark lantern stand out even more."},
+  {std:"ELA.6.V.1.3", type:"mc", q:"Read the sentence from paragraph 3: “The tissue paper puckered where I had glued it twice.” What does puckered most likely mean?",
+   c:["Tore into small pieces","Wrinkled and bunched up","Became bright and shiny","Stuck together perfectly"], a:1,
+   e:"Paper glued twice on a lopsided lantern would be wrinkled and bunched, not smooth."}
+ ]
+},
+{
+ title:"Paired Passages: The Wind", genre:"Passage A is a poem from 1872. Passage B is a modern narrative.", numbered:false,
+ html:`<h3>Passage A: Who Has Seen the Wind?</h3>
+<p style="color:var(--muted);font-family:var(--sans);font-size:.9rem;margin-top:-2px">by Christina Rossetti, 1872</p>
+<div class="poem"><p>Who has seen the wind?<br>Neither I nor you:<br>But when the leaves hang trembling,<br>The wind is passing through.</p>
+<p>Who has seen the wind?<br>Neither you nor I:<br>But when the trees bow down their heads,<br>The wind is passing by.</p></div>
+<div class="pair"><h3>Passage B: The Night the Wind Talked</h3>
+<p>The power went out at 9:14 p.m. I know because I was watching the microwave clock when the numbers blinked and disappeared. Then the only light came from Dad’s flashlight and the flickering candle Mom set on the kitchen table.</p>
+<p>Outside, the wind didn’t howl like it does in movies. It moaned, low and steady, then shrieked through the gap under the back door. Every few minutes, something thumped against the hurricane shutters: a branch, maybe, or a neighbor’s trash can lid. I never once saw the wind. I only heard what it was doing.</p>
+<p>My little brother, Eli, curled against me in the hallway, where Dad said the walls were strongest. “Is the house going to blow away?” he whispered.</p>
+<p>“No,” I said, even though I wasn’t sure. I pulled the deck of cards out of our storm bin, and we played Go Fish by flashlight until his eyes closed.</p>
+<p>In the morning, our yard was a tangle of palm fronds, and the fence lay flat like a fallen domino. But the house stood. We stood. And I learned that being brave sometimes means acting brave until you feel it.</p></div>`,
+ questions:[
+  {std:"ELA.6.R.1.4", type:"mc", q:"In Passage A, each stanza begins with the same question and ends with a rhyming line about the wind “passing.” How does this form affect the poem’s meaning and style?",
+   c:["It makes the poem sound like a long, serious speech","It creates a simple, song-like style and repeats the idea that the wind cannot be seen, only noticed by its effects","It shows that the speaker is confused and cannot finish a thought","It tells a story with a beginning, middle, and end"], a:1,
+   e:"The repeated question and the matching rhymes make the poem simple and musical, and they keep returning to one idea: we can’t see the wind, but we see what it does."},
+  {std:"ELA.6.R.3.1", type:"mc", q:"In Passage A, the poet writes that “the trees bow down their heads.” How does this personification contribute to the tone of the poem?",
+   c:["It creates a gentle, respectful tone, as if nature is quietly honoring the wind","It creates a frightening tone, as if the trees are about to fall on someone","It creates a humorous tone, as if the trees are playing a game","It creates an angry tone, as if the trees are fighting the wind"], a:0,
+   e:"Bowing is a gentle, respectful action. Giving the trees this human action makes the wind seem quietly powerful, not scary."},
+  {std:"ELA.6.R.3.3", type:"ms", pick:2, q:"Passage A was written in 1872, and Passage B was written in modern times. Which TWO statements describe how both authors address the topic of wind in a similar way?",
+   c:["Both authors show that the wind cannot be seen, only noticed by what it does","Both authors describe the wind knocking out the power","Both authors use details from nature, like leaves, trees, or palm fronds, to show the wind’s effects","Both authors write about the wind as a funny character","Both authors describe the wind as completely harmless"], a:[0,2],
+   e:"Rossetti says no one has seen the wind, only leaves and trees moving. The modern narrator says, “I never once saw the wind,” and sees palm fronds and a flattened fence."},
+  {std:"ELA.6.R.3.3", type:"mc", q:"How is the modern author’s approach to the wind different from Rossetti’s approach in 1872?",
+   c:["Rossetti describes a dangerous hurricane, while the modern author describes a gentle breeze","Rossetti presents the wind as gentle and mysterious in nature, while the modern author shows a dangerous storm through a family’s fear and courage during a power outage","Both authors only describe the wind using facts and numbers","The modern author writes a poem, while Rossetti writes a story about her family"], a:1,
+   e:"Rossetti’s wind quietly moves leaves and trees. The modern author shows a hurricane through modern details (microwave clock, flashlight, storm bin) and a family’s feelings."}
+ ]
+},
+{
+ title:"Paired Passages: Florida’s Mangroves", genre:"Passage A is an informational article. Passage B is a personal account.", numbered:false,
+ html:`<h3>Passage A: Florida’s Coastal Guardians</h3>
+<p>Along Florida’s southern coast, trees grow where most trees could never survive: right in salty water. These are mangroves, and they do far more for Florida than most people realize.</p>
+<h3>Built for Salt</h3>
+<p>Most plants would wilt and die if their roots sat in seawater. Mangroves, however, have adapted. Red mangroves filter out much of the salt at their roots. Black mangroves push extra salt out through their leaves, where it forms tiny white crystals. Some mangroves also grow special roots called pneumatophores that poke up from the mud like snorkels, allowing the tree to take in air even when the ground is soaked.</p>
+<h3>A Nursery Under the Water</h3>
+<p>The tangled roots of red mangroves create a sheltered underwater maze. Young fish, shrimp, and crabs hide among the roots, safe from larger predators. Scientists estimate that most of the fish caught for sport and food in South Florida spend part of their lives in mangroves.</p>
+<h3>A Wall Against Storms</h3>
+<p>Mangroves also protect people. When a hurricane pushes ocean water toward the shore, the dense roots and branches slow down the waves and reduce flooding. Their roots also hold soil in place, preventing erosion, the slow wearing away of the shoreline. As a result, communities with healthy mangrove forests often suffer less damage than those without them.</p>
+<h3>Under Threat</h3>
+<p>Despite their value, mangroves have been cleared to make room for houses, hotels, and marinas. Today, state law protects mangroves, and in many areas it is illegal to trim or remove them without a permit. Protecting them means protecting Florida itself.</p>
+<div class="pair"><h3>Passage B: Notes from a Fishing Guide</h3>
+<p>I have guided fishing trips through the Ten Thousand Islands for twenty-two years, and I can tell you exactly where the snook are hiding: in the mangroves. On a still morning, I cut the motor and drift along the roots. You can hear the shrimp clicking underneath, and sometimes a baby lemon shark slides past like a shadow.</p>
+<p>When people first see the mangroves, they often say the same thing: “What a mess.” I understand. The roots twist every which way, and the mud smells like old eggs at low tide. But I tell my customers that this mess is the reason they caught a fish today. Clear out the mangroves, and you clear out the fishing.</p>
+<p>After Hurricane Irma in 2017, I came back to find my dock gone but my house still standing. The mangroves between my house and the water had taken the worst of the waves. Many of the trees were stripped bare. Within a year, most had leafed out again.</p>
+<p>So when visitors ask me what they can do, I give them a simple answer. Don’t cut them, don’t trample them, and if you get the chance to plant one, take it. These trees have been working for us a lot longer than we’ve been noticing.</p></div>`,
+ questions:[
+  {std:"ELA.6.R.2.2", type:"mc", q:"Which statement best describes the central idea of Passage A?",
+   c:["Mangroves are messy trees that are hard to trim","Mangroves are specially adapted trees that give Florida important benefits and need protection","Hurricanes cause more damage in Florida than in any other state","Young fish should be kept in nurseries until they are grown"], a:1,
+   e:"Every section of Passage A supports one big idea: mangroves are adapted, helpful, and worth protecting."},
+  {std:"ELA.6.R.2.1", type:"mc", q:"How does the section “A Wall Against Storms” help convey the meaning of Passage A?",
+   c:["It tells the history of mangroves in time order","It compares red mangroves with black mangroves","It explains causes and effects, showing how mangroves reduce flooding, erosion, and damage","It lists the steps for planting a mangrove"], a:2,
+   e:"The section explains what mangroves do and what happens as a result. The phrase “As a result” is a cause-and-effect clue."},
+  {std:"ELA.6.V.1.2", type:"mc", q:"The Greek root pneum means “air” or “breath.” Based on this root and the section “Built for Salt,” what are pneumatophores?",
+   c:["Roots that help the tree take in air","Leaves that store salt crystals","Branches that protect fish","Seeds that float in the water"], a:0,
+   e:"The root pneum (air), plus the context “take in air,” tells us these roots help the tree breathe."},
+  {std:"ELA.6.V.1.3", type:"mc", q:"In Passage A, which phrase best helps the reader understand the meaning of erosion?",
+   c:["“slow down the waves”","“reduce flooding”","“the slow wearing away of the shoreline”","“suffer less damage”"], a:2,
+   e:"The author defines the word right after it: erosion is the slow wearing away of the shoreline."},
+  {std:"ELA.6.R.2.3", type:"mc", q:"How is the author’s purpose in Passage B different from the author’s purpose in Passage A?",
+   c:["Passage A tells a personal story, while Passage B gives scientific facts","Passage A informs readers with facts organized by topic, while Passage B shares personal experience to convince visitors to respect and protect mangroves","Both passages are written only to entertain readers","Passage A tries to sell fishing trips, while Passage B explains state laws"], a:1,
+   e:"Passage A explains mangroves with facts and headings. The guide uses his own experiences and ends by telling visitors what to do."},
+  {std:"ELA.6.R.2.3", type:"ab",
+   q:"Part A: Both passages say that mangroves protect land during storms. What does the guide’s account in Passage B add to this idea?",
+   c:["A real, firsthand example of mangroves protecting a home during a hurricane","Proof that mangroves cannot survive hurricanes","A list of laws that protect mangroves","A scientific explanation of how roots filter salt"], a:0,
+   b:{q:"Part B: Which sentence from Passage B best supports the answer to Part A?",
+      c:["“On a still morning, I cut the motor and drift along the roots.”","“The mangroves between my house and the water had taken the worst of the waves.”","“The roots twist every which way, and the mud smells like old eggs at low tide.”","“I have guided fishing trips through the Ten Thousand Islands for twenty-two years.”"], a:1},
+   e:"Passage A explains the idea in general. The guide shows it happening to his own house after Hurricane Irma."}
+ ]
+},
+{
+ title:"Let Students Sleep: Why Middle Schools Should Start Later", genre:"Argumentative text", numbered:true,
+ html:`<p class="n">Picture a middle school student at 6:15 a.m. Her alarm buzzes, but her body insists it’s still the middle of the night. This isn’t laziness. It’s biology. Middle schools should start no earlier than 8:30 a.m. so students can get the sleep they need to learn and stay healthy.</p>
+<p class="n">First, young teens’ sleep patterns are different from adults’. During the early teen years, the body releases melatonin, the hormone that makes people sleepy, later at night. Because of this, many twelve-year-olds cannot fall asleep before 10:30 or 11:00 p.m., no matter how hard they try. As a result, when school starts at 7:30, they are being asked to learn during what is, for their brains, still nighttime.</p>
+<p class="n">Second, tired students struggle. The American Academy of Pediatrics, a group of thousands of children’s doctors, recommends that middle and high schools start at 8:30 a.m. or later. Doctors note that students who don’t get enough sleep have more trouble paying attention, remembering information, and controlling their moods.</p>
+<p class="n">Third, sleep is a safety issue. Exhausted students are more likely to get hurt playing sports, and they are more likely to feel anxious or sad. As a parent, I have watched my own son drag himself to the bus stop, too tired to eat breakfast. No child should start the day like that.</p>
+<p class="n">Some people argue that later start times would cause problems with bus schedules and after-school sports. These concerns are real, but they can be solved. Districts can stagger bus routes, and practices can shift a little later.</p>
+<p class="n">In addition, my town just built a beautiful new library downtown, and students can visit it after school.</p>
+<p class="n">It’s time for schools to stop fighting against students’ biology. Let them sleep.</p>`,
+ questions:[
+  {std:"ELA.6.R.2.4", type:"mc", q:"What type of reasoning does the author mainly use in paragraph 2 to support the claim?",
+   c:["Cause-and-effect reasoning: the body releases melatonin later, so teens can’t fall asleep early, so early classes happen during their brain’s “nighttime”","Comparison reasoning: middle schools are compared to high schools","Reasoning by example: the author lists many schools that changed their times","Emotional reasoning: the author describes how sad students feel"], a:0,
+   e:"Paragraph 2 links causes to effects. Clue words like “Because of this” and “As a result” show cause-and-effect reasoning."},
+  {std:"ELA.6.R.2.4", type:"mc", q:"As the argument develops, which paragraph contains information that does NOT support the author’s claim?",
+   c:["Paragraph 2","Paragraph 3","Paragraph 5","Paragraph 6"], a:3,
+   e:"A new library downtown has nothing to do with school start times or sleep. It is irrelevant to the argument."},
+  {std:"ELA.6.R.3.4", type:"mc", q:"In paragraph 4, the author writes about watching her son “drag himself to the bus stop, too tired to eat breakfast.” Which rhetorical appeal does this mainly use?",
+   c:["Ethos, because it lists the author’s job title","Pathos, because it makes readers feel sympathy for a tired child","Logos, because it gives statistics","None, because it is only a description"], a:1,
+   e:"A personal story about a struggling child is meant to stir readers’ feelings. That is pathos."},
+  {std:"ELA.6.R.3.4", type:"mc", q:"In paragraph 3, the author explains that the American Academy of Pediatrics is “a group of thousands of children’s doctors.” Which rhetorical appeal does this detail mainly use?",
+   c:["Pathos, because it makes readers afraid of doctors","Ethos, because it shows the recommendation comes from trustworthy experts","Logos, because it uses a math formula","None, because it is not part of the argument"], a:1,
+   e:"Pointing out that the source is thousands of doctors builds credibility and trust. That is ethos."}
+ ]
+},
+/* ================= DAY 2 ================= */
+{
+ title:"The Science Fair Swap", genre:"Literary text: short story told by two narrators", numbered:true,
+ html:`<h3>Rosa</h3>
+<p class="n">Jaylen and I were assigned as science fair partners, and after two weeks, we agreed on exactly one thing: we did not agree on anything.</p>
+<p class="n">I wanted to test which paper towel brand absorbs the most water. It’s simple. We’d finish early, and we’d get it right. Jaylen groaned like I had suggested we alphabetize the dictionary.</p>
+<p class="n">“Simple is boring,” he said. “Let’s build a solar oven and cook s’mores. The judges will remember us.” I told him the judges would remember us, all right: when it didn’t work.</p>
+<p class="n">For three days we barely spoke. I quietly bought three brands of paper towels. I was not going to fail because of somebody’s daydream.</p>
+<h3>Jaylen</h3>
+<p class="n">Rosa thinks I’m careless. I’m not. I just think science should make people say “whoa.” Every time I showed her a sketch, she looked at it like it was a puddle on the floor.</p>
+<p class="n">On Thursday, Ms. Ortiz pulled up a chair at our table and asked what each of us cared about most. Rosa said, “Doing it carefully. Getting real data.” I said, “Making something people want to see.”</p>
+<p class="n">“Then maybe,” Ms. Ortiz said, “you don’t need to pick one person’s idea. You need a project that does both.”</p>
+<p class="n">That night, I built three small cardboard ovens, each lined with something different: foil, black paper, and plastic wrap. I texted Rosa a photo. <em>Test which lining makes the oven hottest? You run the measurements. I’ll build.</em></p>
+<p class="n">She took forever to answer. Then: <em>Only if we record the temperature every five minutes. Exactly every five.</em> I grinned so wide my face hurt.</p>
+<h3>Rosa</h3>
+<p class="n">At the fair, our table had the longest line, and our data chart was the neatest in the gym. When the s’mores melted perfectly in the foil-lined oven, I cheered before I could stop myself. Jaylen’s idea was not a daydream after all. It just needed a schedule.</p>`,
+ questions:[
+  {std:"ELA.6.R.1.1", type:"mc", q:"How does Ms. Ortiz’s conversation with Rosa and Jaylen affect the development of the plot?",
+   c:["It causes them to quit the science fair","It helps them see they can combine their ideas, which ends their conflict and leads to a new plan","It makes Ms. Ortiz choose the project for them","It causes Rosa to switch partners"], a:1,
+   e:"After Ms. Ortiz asks what each of them cares about, Jaylen designs a project that uses both ideas. That turns the plot toward the resolution."},
+  {std:"ELA.6.R.1.3", type:"mc", q:"How does switching between Rosa’s and Jaylen’s narration influence the reader’s understanding of the conflict?",
+   c:["It shows only Rosa’s side, so readers think Jaylen is wrong","It lets readers hear each partner’s reasons, so they see that neither one is simply wrong","It makes the story confusing because the events change","It shows that Ms. Ortiz is the real narrator"], a:1,
+   e:"Rosa thinks Jaylen is careless, but Jaylen’s section shows he cares about science too. Hearing both sides shows each partner has a good reason."},
+  {std:"ELA.6.R.1.2", type:"ab",
+   q:"Part A: Which statement best expresses a theme that develops throughout the story?",
+   c:["It is better to work alone than with a partner","Combining different strengths can lead to a better result","Teachers should always choose students’ projects","Simple projects are always the best choice"], a:1,
+   b:{q:"Part B: Which sentence from the story best supports the answer to Part A?",
+      c:["“I quietly bought three brands of paper towels.”","“She took forever to answer.”","“You don’t need to pick one person’s idea. You need a project that does both.”","“Jaylen and I were assigned as science fair partners.”"], a:2},
+   e:"Ms. Ortiz suggests combining ideas, and the combined project becomes the most popular table at the fair."},
+  {std:"ELA.6.R.1.1", type:"mc", q:"In the last paragraph, Rosa says, “Jaylen’s idea was not a daydream after all. It just needed a schedule.” What does this show about how working with Jaylen changed Rosa?",
+   c:["She now values his creative idea and sees that her careful planning made it work","She still thinks his idea was a mistake","She is upset that Jaylen got all the credit","She wants to work alone next year"], a:0,
+   e:"Rosa used to call the oven a “daydream.” Now she sees it worked because it was paired with her careful schedule."},
+  {std:"ELA.6.V.1.3", type:"mc", q:"In paragraph 4, Rosa calls Jaylen’s plan “somebody’s daydream.” What does the word daydream suggest about Rosa’s feelings?",
+   c:["She thinks his plan is exciting and clever","She thinks his plan is unrealistic and might not work","She thinks his plan is too simple","She thinks his plan is scary"], a:1,
+   e:"A daydream is a pleasant thought that isn’t real. Using that word shows Rosa thinks Jaylen’s plan won’t really work."}
+ ]
+},
+{
+ title:"Paired Passages: Poems by the Water", genre:"Passage A is a modern poem. Passage B is a poem from 1885.", numbered:false,
+ html:`<h3>Passage A: Low Tide</h3>
+<div class="poem"><p>At low tide the bay pulls back its blanket,<br>and the mudflat lies bare and breathing,<br>freckled with snail shells,<br>stitched with the footprints of herons.</p>
+<p>Nothing here is hurrying.<br>The crab waits in its doorway of sand.<br>The oyster keeps its secret shut.<br>The sun moves slow as honey across the water.</p>
+<p>I came here running from a loud, full day,<br>the bell, the bus, the questions with no answers,<br>but the bay does not ask me anything.<br>It only shows me how to wait.</p>
+<p>Soon the tide will turn,<br>and I will carry this stillness home,<br>a smooth stone in my pocket.</p></div>
+<div class="pair"><h3>Passage B: Where Go the Boats?</h3>
+<p style="color:var(--muted);font-family:var(--sans);font-size:.9rem;margin-top:-2px">by Robert Louis Stevenson, 1885</p>
+<div class="poem"><p>Dark brown is the river,<br>Golden is the sand.<br>It flows along for ever,<br>With trees on either hand.</p>
+<p>Green leaves a-floating,<br>Castles of the foam,<br>Boats of mine a-boating—<br>Where will all come home?</p>
+<p>On goes the river<br>And out past the mill,<br>Away down the valley,<br>Away down the hill.</p>
+<p>Away down the river,<br>A hundred miles or more,<br>Other little children<br>Shall bring my boats ashore.</p></div></div>`,
+ questions:[
+  {std:"ELA.6.R.1.4", type:"mc", q:"Passage A is free verse, with no rhyme and lines of different lengths. Passage B has short stanzas with rhyme and a steady beat. How do these forms affect each poem’s meaning and style?",
+   c:["Passage A’s loose, unhurried lines match the slow, still bay, while Passage B’s steady rhythm feels like a river that keeps flowing","Both forms make the poems sound angry and rushed","Passage A’s rhymes make it sound like a song, while Passage B sounds like a conversation","The forms do not affect the poems at all"], a:0,
+   e:"Free verse sounds like natural, slow speech, which fits a bay where “nothing here is hurrying.” Stevenson’s steady beat and rhyme move along like the river."},
+  {std:"ELA.6.R.3.1", type:"mc", q:"In Passage A, the poet writes, “The sun moves slow as honey across the water.” How does this simile contribute to the poem’s tone?",
+   c:["It creates a calm, peaceful tone","It creates a tense, worried tone","It creates an excited, energetic tone","It creates a gloomy, sad tone"], a:0,
+   e:"Honey moves slowly and smoothly. Comparing the sun to honey makes the scene feel calm and unhurried."},
+  {std:"ELA.6.R.3.3", type:"mc", q:"Passage A is a modern poem, and Passage B was written in 1885. How do both authors address the related topic of water in a similar way?",
+   c:["Both describe water as dangerous and frightening","Both use moving water to show the speaker thinking about something bigger than himself or herself","Both describe swimming in the ocean","Both explain the science of tides and rivers"], a:1,
+   e:"The bay teaches Passage A’s speaker how to wait, and the river makes Passage B’s speaker imagine children a hundred miles away. In both, water leads the speaker to a bigger idea."},
+  {std:"ELA.6.R.3.3", type:"ms", pick:2, q:"Which TWO details best show the different time periods in which the poems were written?",
+   c:["Passage A’s speaker is “running from a loud, full day, / the bell, the bus”","Both poems describe water","Passage B’s river flows “out past the mill”","Passage A mentions herons","Passage B mentions sand"], a:[0,2],
+   e:"School bells and buses reflect modern life. A mill on a river was a common sight in the 1800s, when Stevenson wrote his poem."}
+ ]
+},
+{
+ title:"Paired Passages: Hurricane Season", genre:"Passage A is an informational guide. Passage B is a news article.", numbered:false,
+ html:`<h3>Passage A: Ready Before the Storm</h3>
+<p>Hurricane season in Florida runs from June 1 to November 30. Because storms can strengthen quickly, emergency managers urge families to prepare before a storm is ever named. A plan made early can turn a frightening night into one a family is ready to face.</p>
+<h3>Before the Storm</h3>
+<p>A basic disaster kit should include water for each person for several days, nonperishable food, flashlights, extra batteries, a first-aid kit, and important papers sealed in waterproof bags. Experts also recommend packing items that help children cope, such as books, games, or a favorite toy.</p>
+<h3>During the Storm</h3>
+<p>Families should stay indoors and away from windows. The safest place is often an inside room or hallway on the lowest floor that is not at risk of flooding.</p>
+<h3>After the Storm</h3>
+<p>People should stay away from downed power lines and standing water, which may carry electricity. Check on neighbors, especially older adults who live alone.</p>
+<div class="pair"><h3>Passage B: Neighbors Help Neighbors After the Storm</h3>
+<p>PINEWOOD COUNTY — When Hurricane Delia’s winds finally died down last Thursday, Rafael Nuñez stepped outside to find a live oak lying across his driveway. Within an hour, three neighbors arrived with chainsaws.</p>
+<p>“Nobody called anybody,” Nuñez said. “They just showed up.”</p>
+<p>Across the county, residents described similar scenes. Volunteers handed out bottled water at the community center, and a local church opened its kitchen to families without power. Some neighborhoods lost electricity for six days.</p>
+<p>Emergency director Carla Benton said the county recovered faster than expected because many families had prepared. “The people who had water, food, and batteries ready could take care of themselves for the first few days,” Benton said. “That freed up our crews to reach the people who needed help most.”</p>
+<p>Still, Benton warned that the season is not over. She urged residents to replenish their supplies now, restocking the water and batteries they used, before the next storm forms.</p></div>`,
+ questions:[
+  {std:"ELA.6.R.2.2", type:"mc", q:"Which statement best describes the central idea of Passage A?",
+   c:["Hurricanes in Florida are becoming stronger every year","Preparing before, during, and after a storm helps families stay safe","Children should not be afraid of hurricanes","Power lines are the most dangerous part of a storm"], a:1,
+   e:"Every section of Passage A gives steps for staying safe at a different stage of a storm."},
+  {std:"ELA.6.R.2.1", type:"mc", q:"How do the headings “Before the Storm,” “During the Storm,” and “After the Storm” help convey meaning in Passage A?",
+   c:["They compare hurricanes with other kinds of storms","They organize the safety steps in time order, so readers know what to do at each stage","They show the author’s opinion about hurricanes","They list problems without giving any solutions"], a:1,
+   e:"The headings follow the order of time, so a family can find exactly what to do before, during, and after a storm."},
+  {std:"ELA.6.V.1.2", type:"mc", q:"Passage A mentions nonperishable food. The prefix non- means “not,” and perish means “to spoil.” What is nonperishable food?",
+   c:["Food that must be kept frozen","Food that will not spoil quickly","Food that is cooked over a fire","Food that spoils in one day"], a:1,
+   e:"Non- (not) + perish (spoil) + -able (can be) = food that won’t spoil easily, like canned goods."},
+  {std:"ELA.6.V.1.3", type:"mc", q:"In the last paragraph of Passage B, Benton urges residents to replenish their supplies. Which phrase is the best context clue for replenish?",
+   c:["“the season is not over”","“restocking the water and batteries they used”","“before the next storm forms”","“She urged residents”"], a:1,
+   e:"The phrase right after the word explains it: replenish means to restock, or fill up again."},
+  {std:"ELA.6.R.2.3", type:"mc", q:"How is the author’s purpose in Passage B different from the author’s purpose in Passage A?",
+   c:["Passage A reports on a real storm, while Passage B teaches safety steps","Passage A instructs readers how to prepare, while Passage B reports what happened after a storm and how preparation and neighbors helped","Both passages are written to entertain readers with a scary story","Passage B tries to convince readers to move out of Florida"], a:1,
+   e:"Passage A is a how-to guide. Passage B is a news report about one storm and how a community recovered."},
+  {std:"ELA.6.R.2.3", type:"mc", q:"Why does the author of Passage B most likely include Carla Benton’s statement that “the people who had water, food, and batteries ready could take care of themselves”?",
+   c:["To show a real result of the kind of preparing that Passage A recommends","To prove that emergency crews did not help anyone","To explain how to use a chainsaw safely","To show that preparing for storms is not important"], a:0,
+   e:"Benton’s words show what happened when families followed advice like Passage A’s: they could manage on their own, so crews could help others."}
+ ]
+},
+{
+ title:"Every Florida Student Should Learn to Swim", genre:"Argumentative text, written by a lifeguard", numbered:true,
+ html:`<p class="n">Florida has more than 1,300 miles of coastline, thousands of lakes, and backyard pools on what seems like every other street. Water is everywhere here. That is exactly why every Florida public school should teach students to swim before they finish sixth grade.</p>
+<p class="n">I have worked as a lifeguard and swim instructor for eleven years. In that time, I have pulled struggling swimmers out of the water more times than I can count. Almost every one of them told me the same thing afterward: “I never really learned how.”</p>
+<p class="n">The facts are serious. According to the Centers for Disease Control and Prevention, drowning is the leading cause of death for children ages 1 to 4, and it remains a leading cause of accidental death for older children. Research has also found that formal swim lessons can lower a child’s risk of drowning.</p>
+<p class="n">Think of it this way: schools already hold fire drills, teach students to cross the street safely, and practice what to do in an emergency. We teach these skills because one bad moment can change a life. Swimming belongs on that same list.</p>
+<p class="n">Some people say swim lessons are the parents’ job, not the school’s. In a perfect world, every family would have the time and money for private lessons. But many families do not. When schools teach swimming, every child gets the same chance to be safe, not just the children whose families can pay.</p>
+<p class="n">Picture a hot Saturday at the lake. A child slips off a dock into water over her head. In that moment, it will not matter what she scored on a spelling test. What will matter is whether she knows how to float, breathe, and kick to safety.</p>
+<p class="n">Florida’s water is one of its greatest gifts. Let’s make sure every student can enjoy it safely.</p>`,
+ questions:[
+  {std:"ELA.6.R.2.4", type:"mc", q:"What is the author’s claim?",
+   c:["Families should buy private swim lessons","Every Florida public school should teach students to swim before they finish sixth grade","Florida has too many backyard pools","Lifeguards should work at every lake"], a:1,
+   e:"The claim is stated at the end of paragraph 1."},
+  {std:"ELA.6.R.2.4", type:"mc", q:"What type of reasoning does the author use in paragraph 4?",
+   c:["Cause-and-effect reasoning about how drowning happens","Reasoning by comparison: swimming is compared to fire drills and street safety, skills schools already teach","Reasoning from statistics about how many students can swim","Reasoning from a personal story about the author’s childhood"], a:1,
+   e:"“Think of it this way” sets up a comparison. Schools already teach other safety skills, so swimming belongs with them."},
+  {std:"ELA.6.R.2.4", type:"mc", q:"How does the author respond to the counterclaim in paragraph 5?",
+   c:["By ignoring it and changing the subject","By agreeing that schools should not teach swimming","By admitting not every family can pay for lessons and explaining that school lessons give every child a fair chance","By saying parents do not care about their children"], a:2,
+   e:"The author recognizes the other side (“swim lessons are the parents’ job”), then explains why school lessons are fairer for everyone."},
+  {std:"ELA.6.R.3.4", type:"mc", q:"Which rhetorical appeal does the author mainly use in paragraph 2?",
+   c:["Ethos, because the author’s eleven years as a lifeguard and swim instructor build trust","Pathos, because it describes a scary storm","Logos, because it gives statistics from a government study","None, because it is only background information"], a:0,
+   e:"The author shows experience and expertise, which makes readers trust the argument. That is ethos."},
+  {std:"ELA.6.R.3.4", type:"mc", q:"Which rhetorical appeal does the author mainly use in paragraph 3?",
+   c:["Pathos, because it describes a child slipping off a dock","Ethos, because the author shares a personal job history","Logos, because it uses facts from the CDC and research to support the claim","None, because it does not connect to the claim"], a:2,
+   e:"Facts from a trusted source and research findings appeal to reason. That is logos."}
+ ]
+}
+];
+</script>
+<script>
+/* One entry per question, in passage order: look = the Notice hint, ev = exact passage text to highlight */
+const GUIDE = [
+/* Lantern */
+{look:"Find where the story jumps back in time. Ask yourself: what did Grandpa teach Mia back then?", ev:["I remembered the first lantern I ever helped with.","“Now you know what too fast feels like.”"]},
+{look:"Find the moment Mia and Grandpa interact on the dock. What does Grandpa do instead of lighting the lantern himself?", ev:["He was giving the matches to me.","I touched it to the wick, and the lantern bloomed gold"]},
+{look:"A theme is a life lesson. Look for a line where a character says something wise that fits the whole story.", ev:["“A crooked lantern still carries light,” he said."]},
+{look:"Notice the new heading: Grandpa Teo. The narrator changes! What does Grandpa tell us that Mia doesn’t know?", ev:["I walked down to hand it over.","She does not know yet that crooked lanterns are the only kind I ever made."]},
+{look:"Picture “small moons” glowing on the water. How does that feel? Then notice the very next sentence about Mia’s lantern.", ev:["a string of small moons along the water. Mine sat dark."]},
+{look:"Use context clues. What happens to thin paper when you glue it twice? Notice the word lopsided right before it.", ev:["It looked lopsided. The tissue paper puckered where I had glued it twice"]},
+/* Wind */
+{look:"Notice what repeats in each stanza: the opening question and the last line. What idea keeps coming back?", ev:["Who has seen the wind?","The wind is passing through.","The wind is passing by."]},
+{look:"Bowing is something people do. Is bowing gentle and respectful, or rough and scary?", ev:["But when the trees bow down their heads,"]},
+{look:"Find where each author says the wind can’t be seen. Then find the nature details that show what the wind did.", ev:["Neither I nor you:","But when the leaves hang trembling,","I never once saw the wind. I only heard what it was doing.","our yard was a tangle of palm fronds"]},
+{look:"Notice the modern details in Passage B, like the microwave clock. Compare Rossetti’s quiet wind with the storm the family lives through.", ev:["The power went out at 9:14 p.m.","“Is the house going to blow away?” he whispered."]},
+/* Mangroves */
+{look:"The central idea is what ALL the sections are about, not just one. Notice how Passage A ends.", ev:["Protecting them means protecting Florida itself."]},
+{look:"Look for signal words in “A Wall Against Storms.” Words like “as a result” signal cause and effect.", ev:["As a result, communities with healthy mangrove forests often suffer less damage than those without them."]},
+{look:"Use the root pneum, which means air. Then look for a context clue in the same sentence.", ev:["allowing the tree to take in air even when the ground is soaked"]},
+{look:"Authors sometimes explain a hard word right after it, set off by a comma.", ev:["preventing erosion, the slow wearing away of the shoreline"]},
+{look:"Ask: is this author teaching facts or telling their own story? Notice the guide uses “I,” and notice what he tells visitors to do.", ev:["Don’t cut them, don’t trample them, and if you get the chance to plant one, take it."]},
+{look:"Find the part of Passage B about a hurricane. What happened to the guide’s house, and why?", ev:["The mangroves between my house and the water had taken the worst of the waves."]},
+/* Sleep */
+{look:"Notice the signal words “Because of this” and “As a result” in paragraph 2. They link causes to effects.", ev:["Because of this,","As a result, when school starts at 7:30"]},
+{look:"Check each paragraph: is it about sleep or school start times? One paragraph changes the subject.", ev:["In addition, my town just built a beautiful new library downtown, and students can visit it after school."]},
+{look:"Ask: does this detail make me FEEL something? Feelings = pathos.", ev:["I have watched my own son drag himself to the bus stop, too tired to eat breakfast."]},
+{look:"Ask: does this detail make the source seem TRUSTWORTHY? Trust and credibility = ethos.", ev:["a group of thousands of children’s doctors"]},
+/* Science fair */
+{look:"Find where Ms. Ortiz talks with Rosa and Jaylen. What does Jaylen do that very night?", ev:["you don’t need to pick one person’s idea. You need a project that does both.","That night, I built three small cardboard ovens"]},
+{look:"Notice the headings Rosa and Jaylen. What does Jaylen tell us about himself that Rosa doesn’t believe?", ev:["Rosa thinks I’m careless. I’m not. I just think science should make people say “whoa.”"]},
+{look:"Look for advice a character gives that changes everything for the partners.", ev:["You need a project that does both."]},
+{look:"Compare how Rosa talks about Jaylen’s idea at the beginning and at the very end.", ev:["I was not going to fail because of somebody’s daydream.","Jaylen’s idea was not a daydream after all. It just needed a schedule."]},
+{look:"Think about what a daydream is. Is it real or imaginary? What does that tell you about how Rosa sees the plan?", ev:["somebody’s daydream"]},
+/* Water poems */
+{look:"Read both poems aloud. Which one rhymes with a steady beat? Which one sounds like someone talking slowly?", ev:["Nothing here is hurrying.","Dark brown is the river,","It flows along for ever,"]},
+{look:"Picture honey pouring. Is it fast or slow? How does that make the whole scene feel?", ev:["The sun moves slow as honey across the water."]},
+{look:"Notice where each speaker’s thoughts go while watching the water. Do they stay small, or reach toward something bigger?", ev:["It only shows me how to wait.","Away down the river,","Other little children"]},
+{look:"Look for things that belong to a certain time. Would you see them today, or mostly long ago?", ev:["the bell, the bus, the questions with no answers,","And out past the mill,"]},
+/* Hurricane */
+{look:"Notice the headings. What do ALL the sections help families do? Then check the last sentence of the first paragraph.", ev:["A plan made early can turn a frightening night into one a family is ready to face."]},
+{look:"Read only the headings, in order. What pattern do you notice?", ev:["Before the Storm","During the Storm","After the Storm"]},
+{look:"Break the word into parts: non (not) + perish (spoil) + able (can be).", ev:["nonperishable food"]},
+{look:"Read the words right after replenish. The author explains it for you.", ev:["replenish their supplies now, restocking the water and batteries they used"]},
+{look:"Ask: is each author giving directions or reporting news? Notice how Passage B begins, like a newspaper story.", ev:["PINEWOOD COUNTY — When Hurricane Delia’s winds finally died down last Thursday"]},
+{look:"Connect Benton’s words to the disaster kit in Passage A. Did families follow that advice?", ev:["“The people who had water, food, and batteries ready could take care of themselves for the first few days,”","A basic disaster kit should include water for each person for several days"]},
+/* Swim */
+{look:"The claim is the author’s main opinion. It’s often at the end of the first paragraph.", ev:["That is exactly why every Florida public school should teach students to swim before they finish sixth grade."]},
+{look:"“Think of it this way” signals a comparison. What is swimming being compared to?", ev:["Think of it this way: schools already hold fire drills, teach students to cross the street safely, and practice what to do in an emergency."]},
+{look:"Find “Some people say.” That’s the other side, the counterclaim. Then notice how the author answers it.", ev:["Some people say swim lessons are the parents’ job, not the school’s.","When schools teach swimming, every child gets the same chance to be safe, not just the children whose families can pay."]},
+{look:"Ask: why should I trust this author? Notice what the author says about their own experience.", ev:["I have worked as a lifeguard and swim instructor for eleven years."]},
+{look:"Logos means facts and logic. Notice where this information comes from.", ev:["According to the Centers for Disease Control and Prevention, drowning is the leading cause of death for children ages 1 to 4"]}
+];
+</script>
+<script>
+let PARAMS; try { PARAMS = new URLSearchParams(location.search); } catch(e) { PARAMS = new URLSearchParams(""); }
+const DAYS = {"1":[0,1,2,3], "2":[4,5,6,7]};
+(function(){ let i = 0; PASSAGES.forEach(p => p.questions.forEach(q => { q.guide = GUIDE[i++]; })); })();
+/* Spread correct answers across A–D (fixed order, same on every iPad) */
+(function(){
+  const pattern = [2,0,3,1,0,2,1,3,2,0,1,3,0,2,3,1];
+  let k = 0;
+  const place = (obj, keyC, keyA) => {
+    const list = obj[keyC];
+    if (/^Paragraph \d/.test(list[0])) return;
+    const t = pattern[k++ % pattern.length] % list.length, a = obj[keyA];
+    if (t === a) return;
+    [list[t], list[a]] = [list[a], list[t]];
+    obj[keyA] = t;
+  };
+  PASSAGES.forEach(p => p.questions.forEach(q => {
+    if (q.type === "ms") return;
+    place(q, "c", "a");
+    if (q.type === "ab") place(q.b, "c", "a");
+  }));
+})();
+const CODES = {"1":232660786, "2":3543691640};
+function codeHash(t){ let x = 5381; for (const ch of t) x = (Math.imul(x, 33) ^ ch.charCodeAt(0)) >>> 0; return x; }
+const BASE = "rees-pm2-review-g6-v4";
+const LETTERS = "ABCDE";
+const CATS = [
+  {name:"Reading prose and poetry", test:s => /\.R\.1\./.test(s)},
+  {name:"Reading informational text", test:s => /\.R\.2\./.test(s)},
+  {name:"Reading across genres and vocabulary", test:s => /\.R\.3\.|\.V\./.test(s)}
+];
+let DAY = null, ACTIVE = [], STORE = BASE + "-day0", Q = [], TOTAL = 0;
+let S = { name:"", started:false, view:"test", cur:0, ans:{} };
+
+if (PARAMS.has("reset")) { try { localStorage.removeItem(BASE + "-day1"); localStorage.removeItem(BASE + "-day2"); } catch(e){} }
+
+function setDay(d){
+  DAY = DAYS[d] ? String(d) : null;
+  ACTIVE = DAY ? DAYS[DAY].map(i => PASSAGES[i]) : [];
+  STORE = BASE + "-day" + (DAY || "0");
+  Q = [];
+  ACTIVE.forEach((p, pi) => p.questions.forEach(q => { q.pi = pi; q.n = Q.length + 1; Q.push(q); }));
+  TOTAL = Q.length;
+  S = { name:"", started:false, view:"test", cur:0, ans:{} };
+  try { const raw = localStorage.getItem(STORE); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
+  const title = "Grade 6 ELA PM2 Review" + (DAY ? ": Day " + DAY : "");
+  document.title = title; document.querySelector(".brand h1").textContent = title;
+  try { history.replaceState(null, "", DAY ? "?day=" + DAY : location.pathname); } catch(e) {}
+  delete app.dataset.pi;
+}
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e) {} }
+
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const rec = q => S.ans[q.n] || (S.ans[q.n] = { a: q.type === "ms" ? [] : null, b: null, done:false, ok:false });
+const doneCount = () => Q.filter(q => S.ans[q.n] && S.ans[q.n].done).length;
+const okCount = () => Q.filter(q => S.ans[q.n] && S.ans[q.n].ok).length;
+
+/* Read-aloud: Google US English preferred */
+let voice = null;
+function pickVoice(){
+  if (!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices();
+  voice = vs.find(v => v.name === "Google US English")
+       || vs.find(v => v.lang === "en-US" && /samantha|aria|jenny|female/i.test(v.name))
+       || vs.find(v => v.lang === "en-US") || null;
+}
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function stopSpeech(){ if ("speechSynthesis" in window) speechSynthesis.cancel(); document.querySelectorAll(".listen.speaking").forEach(b => b.classList.remove("speaking")); }
+function speak(text, btn){
+  if (!("speechSynthesis" in window)) return;
+  const wasOn = btn.classList.contains("speaking");
+  stopSpeech();
+  if (wasOn) return;
+  const chunks = text.replace(/\s+/g, " ").match(/[^.!?]+[.!?”"’]*\s*/g) || [text];
+  btn.classList.add("speaking");
+  chunks.forEach((c, i) => {
+    const u = new SpeechSynthesisUtterance(c.trim());
+    if (voice) u.voice = voice;
+    u.lang = "en-US"; u.rate = 0.95;
+    if (i === chunks.length - 1) u.onend = () => btn.classList.remove("speaking");
+    speechSynthesis.speak(u);
+  });
+}
+const SPEAKER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+function lockSVG(open, i){
+  return `<svg class="lock${open ? " open" : ""}" viewBox="0 0 60 70" role="img" aria-label="Passage ${i+1} ${open ? "unlocked" : "locked"}"><path class="shackle" d="M18 32V20a12 12 0 0 1 24 0v12"/><rect class="body" x="8" y="30" width="44" height="36" rx="8"/><circle class="hole" cx="30" cy="45" r="5"/><rect class="hole" x="27.5" y="47" width="5" height="10" rx="2"/></svg>`;
+}
+function renderHeader(){
+  document.getElementById("locks").innerHTML = ACTIVE.map((p, i) => lockSVG(p.questions.every(q => S.ans[q.n] && S.ans[q.n].done), i)).join("");
+  document.getElementById("keycount").textContent = okCount();
+  document.getElementById("who").textContent = S.name ? S.name : "Florida FAST practice test";
+  document.getElementById("tabs").style.visibility = (DAY && S.started && S.view === "test") ? "visible" : "hidden";
+}
+
+function renderStart(){
+  app.innerHTML = `<section class="center"><div class="panel start">
+    <h2>Unlock the PM2 vault: Day ${DAY}</h2>
+    <p>This is Day ${DAY} of your PM2 review. It has passages and questions just like the reading on FAST. Each passage is a lock. Answer all of its questions to open it.</p>
+    <ul>
+      <li><span>📖</span>Read the passage first. Tap <b>Listen</b> if you want it read aloud.</li>
+      <li><span>👆</span>Tap your answer, then tap <b>Check my answer</b>. You get one try, so think it through.</li>
+      <li><span>🔑</span>Every correct answer earns a key.</li>
+      <li><span>💾</span>Your work saves on this iPad. You can leave and come back without the code.</li>
+      <li><span>📱</span>On an iPad held tall, use the <b>Read</b> and <b>Answer</b> buttons to switch.</li>
+    </ul>
+    <label for="nm">Type your first name</label>
+    <input id="nm" autocomplete="off" maxlength="30" value="${esc(S.name)}">
+    <label for="cd">🔒 Type the Day ${DAY} code from your teacher</label>
+    <input id="cd" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20">
+    <p id="cderr" class="howto" role="alert" style="margin:8px 0 0;color:var(--miss);display:none">That code doesn’t open Day ${DAY}. Check with your teacher.</p>
+    <div class="actions"><button class="btn gold" id="go" disabled>Start the review</button></div>
+  </div></section>`;
+  const nm = document.getElementById("nm"), cd = document.getElementById("cd"), go = document.getElementById("go"), err = document.getElementById("cderr");
+  const upd = () => { go.disabled = !nm.value.trim() || !cd.value.trim(); err.style.display = "none"; };
+  nm.addEventListener("input", upd); cd.addEventListener("input", upd); upd();
+  const tryStart = () => {
+    if (go.disabled) return;
+    if (codeHash(cd.value.replace(/\s+/g, "").toUpperCase()) !== CODES[DAY]) { err.style.display = "block"; cd.select(); return; }
+    S.name = nm.value.trim(); S.started = true; S.view = "test"; save(); render();
+  };
+  go.onclick = tryStart;
+  cd.addEventListener("keydown", e => { if (e.key === "Enter") tryStart(); });
+}
+
+function choiceBtns(list, sel, answer, done, multi, part, ok, partial){
+  return `<div class="choices">` + list.map((t, i) => {
+    const picked = multi ? sel.includes(i) : sel === i;
+    let cls = "choice" + (multi ? " ms" : "");
+    if (done && picked) cls += ok ? " right" : (partial ? " tried" : " wrong");
+    return `<button class="${cls}" data-part="${part}" data-i="${i}" aria-pressed="${picked}" ${done ? "disabled" : ""}><span class="let">${LETTERS[i]}</span><span>${esc(t)}</span></button>`;
+  }).join("") + `</div>`;
+}
+function complete(q, r){
+  if (q.type === "ms") return r.a.length === q.pick;
+  if (q.type === "ab") return r.a !== null && r.b !== null;
+  return r.a !== null;
+}
+function questionSpeech(q){
+  let t = `Question ${q.n}. ${q.q} `;
+  if (q.type === "ms") t += "Choose two answers. ";
+  q.c.forEach((c, i) => t += `${LETTERS[i]}. ${c}. `);
+  if (q.type === "ab") { t += `${q.b.q} `; q.b.c.forEach((c, i) => t += `${LETTERS[i]}. ${c}. `); }
+  return t;
+}
+function renderTest(){
+  if (S.cur >= TOTAL) S.cur = 0;
+  const q = Q[S.cur], p = ACTIVE[q.pi], r = rec(q);
+  const done = r.done;
+  let qa = "";
+  if (q.type === "ab") qa += `<p class="part">Part A</p><p class="prompt">${esc(q.q.replace(/^Part A:\s*/, ""))}</p>`;
+  else qa += `<p class="prompt">${esc(q.q)}</p>`;
+  if (q.type === "ms") qa += `<p class="howto">Choose TWO answers.</p>`;
+  qa += choiceBtns(q.c, r.a, q.a, done, q.type === "ms", "a", r.ok, q.type !== "mc");
+  if (q.type === "ab") qa += `<p class="part">Part B</p><p class="prompt">${esc(q.b.q.replace(/^Part B:\s*/, ""))}</p>` + choiceBtns(q.b.c, r.b, q.b.a, done, false, "b", r.ok, true);
+
+  const allDone = doneCount() === TOTAL;
+  let fb = "";
+  if (done) fb = r.ok
+    ? `<div class="feedback ok" role="status"><strong>Correct! You earned a key. 🔑</strong>${esc(q.e)}</div>`
+    : `<div class="feedback miss" role="status"><strong>${q.type === "ab" ? "Not this time. At least one part isn’t right yet." : q.type === "ms" ? "Not this time. At least one of your two choices isn’t right yet." : "Not this time."}</strong>Think about this hint as you keep going: ${esc(q.guide.look)}</div>`;
+  const hintBox = (!done && r.hint) ? `<div class="hintbox" role="note"><strong>💡 Hint</strong>${esc(q.guide.look)}</div>` : "";
+  const hintBtn = (!done && !r.hint) ? `<button class="btn ghost" id="hint">💡 Hint</button>` : "";
+  const nextBtn = S.cur < TOTAL - 1 ? `<button class="btn" id="next">Next question</button>` : "";
+  const actions = done
+    ? `${nextBtn}${allDone ? `<button class="btn gold" id="finish">See my results</button>` : ""}`
+    : `<button class="btn gold" id="check" ${complete(q, r) ? "" : "disabled"}>Check my answer</button>`;
+
+  const map = Q.filter(x => x.pi === q.pi).map(x => {
+    const rr = S.ans[x.n];
+    let c = "dot";
+    if (rr && rr.done) c += rr.ok ? " ok" : " miss";
+    if (x.n === q.n) c += " cur";
+    return `<button class="${c}" data-go="${x.n - 1}" aria-label="Question ${x.n}">${x.n}</button>`;
+  }).join("");
+
+  const passageChanged = app.dataset.pi !== String(q.pi);
+  const scrollTop = passageChanged ? 0 : (document.querySelector(".passage") || {}).scrollTop || 0;
+
+  app.innerHTML = `<div class="wrap">
+    <section class="panel passage" aria-label="Passage">
+      <h2>${p.title}</h2><p class="genre">${p.genre}</p>
+      <button class="listen" id="lp">${SPEAKER}Listen to the passage</button>
+      <div class="ptext${p.numbered ? " numbered" : ""}" id="ptext" style="margin-top:16px">${p.html}</div>
+    </section>
+    <section class="panel qpanel" aria-label="Question">
+      <div class="qhead"><span class="qnum">Question ${q.n}</span><span class="std">${q.std}</span></div>
+      <button class="listen" id="lq">${SPEAKER}Listen to the question</button>
+      ${qa}
+      ${hintBox}
+      <div class="actions">${S.cur > 0 ? `<button class="btn ghost" id="prev">Back</button>` : ""}${hintBtn}${actions}</div>
+      ${fb}
+      <div class="map"><p>Questions for this passage: green is correct, red is missed. Tap a number to jump.</p>${map}</div>
+    </section></div>`;
+  app.dataset.pi = q.pi;
+  const ps = document.querySelector(".passage"); if (ps) ps.scrollTop = scrollTop;
+
+  document.getElementById("lp").onclick = e => speak(document.getElementById("ptext").innerText, e.currentTarget);
+  document.getElementById("lq").onclick = e => speak(questionSpeech(q) + (r.hint && !done ? " Hint. " + q.guide.look : ""), e.currentTarget);
+  const hb = document.getElementById("hint"); if (hb) hb.onclick = () => { r.hint = true; save(); renderTest(); };
+  app.querySelectorAll(".choice").forEach(b => b.onclick = () => {
+    const i = +b.dataset.i, part = b.dataset.part;
+    if (part === "b") r.b = i;
+    else if (q.type === "ms") {
+      if (r.a.includes(i)) r.a = r.a.filter(x => x !== i);
+      else if (r.a.length < q.pick) r.a = [...r.a, i];
+    } else r.a = i;
+    save(); renderTest();
+  });
+  const chk = document.getElementById("check");
+  if (chk) chk.onclick = () => {
+    if (q.type === "ms") r.ok = [...r.a].sort().join() === [...q.a].sort().join();
+    else if (q.type === "ab") r.ok = r.a === q.a && r.b === q.b.a;
+    else r.ok = r.a === q.a;
+    r.done = true; save(); stopSpeech();
+    if (r.ok) keyPop(chk);
+    renderHeader(); renderTest();
+  };
+  const nx = document.getElementById("next"); if (nx) nx.onclick = () => go(S.cur + 1);
+  const pv = document.getElementById("prev"); if (pv) pv.onclick = () => go(S.cur - 1);
+  const fn = document.getElementById("finish"); if (fn) fn.onclick = () => { S.view = "results"; save(); render(); };
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(+b.dataset.go));
+}
+function go(i){
+  stopSpeech();
+  const newPassage = Q[i].pi !== Q[S.cur].pi;
+  S.cur = i; save(); renderTest();
+  if (newPassage && window.matchMedia("(max-width:900px)").matches) setPane("read");
+  window.scrollTo({top:0});
+}
+function keyPop(el){
+  const r = el.getBoundingClientRect();
+  const d = document.createElement("div");
+  d.className = "keypop"; d.textContent = "+1 key 🔑";
+  d.style.left = (r.left + r.width / 2) + "px"; d.style.top = (r.top - 10) + "px";
+  document.body.appendChild(d); setTimeout(() => d.remove(), 1200);
+}
+
+function renderResults(){
+  const pct = Math.round(okCount() / TOTAL * 100);
+  const msg = pct >= 80 ? "You’re ready to unlock PM2!" : pct >= 60 ? "You’re close. Review the red questions below." : "Keep practicing. Every key you earn counts.";
+  const cats = CATS.map(c => {
+    const qs = Q.filter(q => c.test(q.std)), got = qs.filter(q => S.ans[q.n] && S.ans[q.n].ok).length;
+    if (!qs.length) return "";
+    const cp = Math.round(got / qs.length * 100);
+    return `<div class="cat"><div class="row"><span>${c.name}</span><span>${cp}%</span></div><div class="bar"><i style="width:${cp}%"></i></div></div>`;
+  }).join("");
+  const missed = Q.filter(q => S.ans[q.n] && !S.ans[q.n].ok);
+  app.innerHTML = `<section class="center"><div class="panel results">
+    <h2>${esc(S.name)}, you opened the Day ${DAY} vault! 🎉</h2>
+    <p class="bigscore">${pct}%</p>
+    <p>${okCount()} keys earned · ${msg}</p>
+    <p>Take a screenshot of this page and turn it in on Canvas.</p>
+    ${cats}
+    ${missed.length ? `<h3 style="margin:22px 0 4px">Questions to think about again</h3><p class="howto" style="margin:0">Tap one to reread it with a hint.</p><div class="missed">${missed.map(q => `<button data-go="${q.n - 1}">Q${q.n} · ${q.std}</button>`).join("")}</div>` : `<p><b>Perfect score!</b> Every lock is open.</p>`}
+    <div class="actions"><button class="btn ghost" id="back">Look back at my answers</button></div>
+  </div></section>`;
+  app.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { S.view = "test"; S.cur = +b.dataset.go; save(); render(); });
+  document.getElementById("back").onclick = () => { S.view = "test"; save(); render(); };
+  confetti();
+}
+
+function confetti(){
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = document.getElementById("confetti"), ctx = cv.getContext("2d");
+  cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#E8B23A","#1F2A5C","#13877A","#E2553F","#7B5CD6","#2E9B57","#3AA0E8"];
+  const bits = Array.from({length:180}, () => ({x:Math.random() * cv.width, y:-20 - Math.random() * cv.height * .6, w:6 + Math.random() * 7, h:8 + Math.random() * 10, vx:-2 + Math.random() * 4, vy:2 + Math.random() * 4, r:Math.random() * 6, vr:-.2 + Math.random() * .4, c:cols[Math.floor(Math.random() * cols.length)]}));
+  let t = 0;
+  (function frame(){
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    bits.forEach(b => { b.x += b.vx; b.y += b.vy; b.vy += .05; b.r += b.vr; ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.r); ctx.fillStyle = b.c; ctx.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); ctx.restore(); });
+    if (++t < 260) requestAnimationFrame(frame); else ctx.clearRect(0, 0, cv.width, cv.height);
+  })();
+}
+
+function setPane(p){
+  document.body.dataset.pane = p;
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.pane === p));
+  window.scrollTo({top:0});
+}
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => { stopSpeech(); setPane(b.dataset.pane); });
+setPane("read");
+
+function renderPicker(){
+  app.innerHTML = `<section class="center"><div class="panel start">
+    <h2>PM2 review</h2>
+    <p>Tap the day your teacher told you to do.</p>
+    <div class="actions"><button class="btn gold" data-day="1">Day 1</button><button class="btn" data-day="2">Day 2</button></div>
+  </div></section>`;
+  app.querySelectorAll("[data-day]").forEach(b => b.onclick = () => { setDay(b.dataset.day); render(); window.scrollTo({top:0}); });
+}
+function render(){
+  stopSpeech(); renderHeader();
+  if (!DAY) return renderPicker();
+  if (!S.started) return renderStart();
+  if (S.view === "results") return renderResults();
+  renderTest();
+}
+setDay(PARAMS.get("day"));
+render();
+</script>
+</body>
+</html>
